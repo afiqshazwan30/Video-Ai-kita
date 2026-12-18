@@ -1,1 +1,340 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Studio - Jana Video Percuma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        /* Kesan animasi Ken Burns untuk gambar dalam video */
+        @keyframes kenburns {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(-1%, -1%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-kenburns {
+            animation: kenburns 10s ease-in-out infinite;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
+    <!-- Header -->
+    <header class="glass-panel sticky top-0 z-50 border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-film text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                        AI Video Studio
+                    </h1>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Penjana Storyboard & Video AI</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="px-2.5 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center">
+                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span> Percuma
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Panel: Controls & Prompt -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="glass-panel rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-400 mr-2"></i> Idea Video Anda
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Topik atau Jalan Cerita</label>
+                        <textarea id="promptInput" rows="4" 
+                            class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                            placeholder="Contoh: Sebuah cerita pendek tentang seekor kucing oren yang mengembara ke angkasa lepas untuk mencari ikan bintang..."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Gaya Visual</label>
+                            <select id="styleSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="Sinematik Realistik, pencahayaan dramatik, 4k">Sinematik Realistik</option>
+                                <option value="Animasi 3D gaya Pixar, warna ceria, comel">Animasi 3D (Pixar)</option>
+                                <option value="Anime Jepun, Studio Ghibli style, indah">Anime / Ghibli</option>
+                                <option value="Cyberpunk futuristik, lampu neon, malam">Cyberpunk Neon</option>
+                                <option value="Lukisan cat air artistik, lembut">Cat Air (Watercolor)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Bilangan Adegan</label>
+                            <select id="sceneCountSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="3">3 Adegan (Pantas)</option>
+                                <option value="4" selected>4 Adegan (Standard)</option>
+                                <option value="5">5 Adegan (Panjang)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Mod Penjanaan Video</label>
+                        <select id="modeSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="free">Percuma (Storyboard Imej + Suara Latar)</option>
+                            <option value="paid">Berbayar (Video .mp4 Sebenar via Render)</option>
+                        </select>
+                    </div>
+
+                    <button id="generateBtn" onclick="startGeneration()" 
+                        class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all transform active:scale-[0.98] flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span>Jana Video AI Sekarang</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status / Log Box -->
+            <div id="statusBox" class="hidden glass-panel rounded-2xl p-5 border border-indigo-500/30">
+                <div class="flex items-center space-x-3 mb-2">
+                    <div class="animate-spin rounded-full h-5 w-5 border-2 border-indigo-400 border-t-transparent"></div>
+                    <h3 id="statusTitle" class="text-sm font-semibold text-indigo-300">Menjana skrip & storyboard...</h3>
+                </div>
+                <p id="statusDesc" class="text-xs text-slate-400">Sila tunggu sebentar, AI sedang bekerja keras untuk anda.</p>
+                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-3 overflow-hidden">
+                    <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Info Message -->
+            <div id="messageBox" class="hidden p-4 rounded-xl text-sm flex items-start space-x-3"></div>
+        </div>
+
+        <!-- Right Panel: Video Player & Storyboard -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Video Preview Container -->
+            <div class="glass-panel rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center">
+                        <i class="fa-solid fa-play-circle text-purple-400 mr-2"></i> Pratonton Video
+                    </h2>
+                    <div class="flex items-center space-x-2">
+                        <span id="sceneIndicator" class="text-xs font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg">
+                            Sedia
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 16:9 Screen -->
+                <div class="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner group">
+                    <div id="playerPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
+                        <i class="fa-solid fa-video text-4xl mb-3 text-slate-700"></i>
+                        <p class="text-sm font-medium text-slate-400">Tiada video dijana lagi</p>
+                        <p class="text-xs text-slate-600 mt-1">Masukkan idea di sebelah kiri dan tekan butang jana.</p>
+                    </div>
+
+                    <img id="playerImage" src="" alt="Adegan Video" class="hidden absolute inset-0 w-full h-full object-cover animate-kenburns transition-opacity duration-700">
+                    <video id="playerVideo" src="" controls playsinline class="hidden absolute inset-0 w-full h-full object-cover bg-black"></video>
+
+                    <div id="subtitleOverlay" class="hidden absolute bottom-6 left-4 right-4 text-center pointer-events-none">
+                        <span id="subtitleText" class="inline-block bg-black/70 backdrop-blur-sm text-white text-sm sm:text-base font-medium px-4 py-2 rounded-lg shadow-lg border border-white/10"></span>
+                    </div>
+
+                    <div id="playOverlay" onclick="togglePlay()" class="hidden absolute inset-0 bg-black/30 flex items-center justify-center cursor-pointer transition-opacity opacity-0 group-hover:opacity-100">
+                        <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 hover:scale-110 transition">
+                            <i id="playOverlayIcon" class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Controls -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        <button id="playBtn" onclick="togglePlay()" disabled
+                            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition flex items-center space-x-2">
+                            <i id="playIcon" class="fa-solid fa-play"></i>
+                            <span id="playText">Mainkan</span>
+                        </button>
+                        <button id="restartBtn" onclick="restartVideo()" disabled
+                            class="p-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg transition" title="Mula Semula">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <label class="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer">
+                            <input type="checkbox" id="voiceToggle" checked class="rounded bg-slate-800 border-slate-600 text-indigo-500 focus:ring-indigo-500">
+                            <span>Suara Latar (TTS)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generated Storyboard Scenes -->
+            <div id="storyboardSection" class="hidden space-y-4">
+                <h3 class="text-md font-semibold text-slate-300 flex items-center">
+                    <i class="fa-solid fa-layer-group text-indigo-400 mr-2"></i> Papan Cerita (Storyboard)
+                </h3>
+                <div id="scenesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const BACKEND_URL = 'https://video-ai-kita.onrender.com';
+        let scenesData = [];
+        let currentSceneIndex = 0;
+        let isPlaying = false;
+        let playbackTimer = null;
+        const apiKey = "";
+
+        function showMessage(text, type = 'info') {
+            const box = document.getElementById('messageBox');
+            box.classList.remove('hidden', 'bg-red-500/10', 'text-red-400', 'border-red-500/20', 'bg-emerald-500/10', 'text-emerald-400', 'border-emerald-500/20', 'bg-indigo-500/10', 'text-indigo-400', 'border-indigo-500/20');
+            let icon = 'fa-circle-info';
+            if (type === 'error') {
+                box.classList.add('bg-red-500/10', 'text-red-400', 'border', 'border-red-500/20');
+                icon = 'fa-circle-exclamation';
+            } else if (type === 'success') {
+                box.classList.add('bg-emerald-500/10', 'text-emerald-400', 'border', 'border-emerald-500/20');
+                icon = 'fa-circle-check';
+            } else {
+                box.classList.add('bg-indigo-500/10', 'text-indigo-400', 'border', 'border-indigo-500/20');
+            }
+            box.innerHTML = `<i class="fa-solid ${icon} mt-0.5"></i><div>${text}</div>`;
+            box.classList.remove('hidden');
+        }
+
+        function updateStatus(title, desc, progress) {
+            const box = document.getElementById('statusBox');
+            box.classList.remove('hidden');
+            document.getElementById('statusTitle').textContent = title;
+            document.getElementById('statusDesc').textContent = desc;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        async function startGeneration() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            const style = document.getElementById('styleSelect').value;
+            const sceneCount = parseInt(document.getElementById('sceneCountSelect').value, 10);
+            const mode = document.getElementById('modeSelect').value;
+
+            if (!prompt) {
+                showMessage("Sila masukkan idea atau topik video anda terlebih dahulu.", "error");
+                return;
+            }
+
+            stopVideo();
+            document.getElementById('messageBox').classList.add('hidden');
+            document.getElementById('generateBtn').disabled = true;
+            document.getElementById('generateBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('scenesContainer').innerHTML = '';
+            document.getElementById('storyboardSection').classList.add('hidden');
+            scenesData = [];
+
+            const playerVideo = document.getElementById('playerVideo');
+            playerVideo.pause();
+            playerVideo.src = '';
+            playerVideo.classList.add('hidden');
+
+            if (mode === 'paid') {
+                try {
+                    updateStatus("Menjana Video AI Sebenar (.mp4)...", `Menghantar arahan ke pelayan backend (${BACKEND_URL})...`, 50);
+                    const fullPrompt = `${prompt}. Gaya visual: ${style}`;
+                    const response = await fetch(`${BACKEND_URL}/api/generate-video`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: fullPrompt })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.error || 'Gagal menjana video daripada pelayan backend.');
+                    }
+                    document.getElementById('playerPlaceholder').classList.add('hidden');
+                    document.getElementById('playerImage').classList.add('hidden');
+                    document.getElementById('subtitleOverlay').classList.add('hidden');
+                    document.getElementById('playOverlay').classList.add('hidden');
+
+                    playerVideo.src = data.videoUrl;
+                    playerVideo.classList.remove('hidden');
+                    playerVideo.play();
+
+                    document.getElementById('sceneIndicator').textContent = 'Video .mp4 Sebenar';
+                    document.getElementById('statusBox').classList.add('hidden');
+                    showMessage("Video AI sebenar (.mp4) berjaya dijana dan sedang dimainkan!", "success");
+                } catch (error) {
+                    document.getElementById('statusBox').classList.add('hidden');
+                    showMessage(`Ralat Mod Berbayar: ${error.message}.`, "error");
+                } finally {
+                    document.getElementById('generateBtn').disabled = false;
+                    document.getElementById('generateBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                return;
+            }
+
+            try {
+                updateStatus("Langkah 1/2: Menulis Skrip AI...", "Merancang adegan, narasi Bahasa Melayu, dan arahan visual...", 20);
+                const scriptScenes = await generateScript(prompt, style, sceneCount);
+                if (!scriptScenes || scriptScenes.length === 0) {
+                    throw new Error("Gagal menjana skrip adegan.");
+                }
+                scenesData = scriptScenes.map(s => ({ ...s, imageUrl: null }));
+                renderStoryboardCards();
+                document.getElementById('storyboardSection').classList.remove('hidden');
+
+                for (let i = 0; i < scenesData.length; i++) {
+                    const progress = 25 + Math.round(((i + 1) / scenesData.length) * 70);
+                    updateStatus(`Langkah 2/2: Melukis Adegan ${i + 1}/${scenesData.length}...`, `Menjana visual...`, progress);
+                    const imageUrl = await generateSceneImage(scenesData[i].imagePrompt);
+                    scenesData[i].imageUrl = imageUrl;
+                    updateCardImage(i, imageUrl);
+                    if (i === 0) displayScene(0);
+                }
+
+                document.getElementById('statusBox').classList.add('hidden');
+                document.getElementById('playBtn').disabled = false;
+                document.getElementById('restartBtn').disabled = false;
+                document.getElementById('playOverlay').classList.remove('hidden');
+                showMessage("Video AI anda telah siap! Tekan <b>Mainkan</b>.", "success");
+            } catch (error) {
+                document.getElementById('statusBox').classList.add('hidden');
+                showMessage(`Ralat: ${error.message}`, "error");
+            } finally {
+                document.getElementById('generateBtn').disabled = false;
+                document.getElementById('generateBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        async function generateScript(topic, style, count) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const systemInstruction = `Hasilkan tepat ${count} adegan dalam JSON array dengan "narration" (Bahasa Melayu) dan "imagePrompt" (Bahasa Inggeris, gaya: ${style}).`;
+            const payload = {
+ 
