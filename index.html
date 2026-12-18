@@ -96,7 +96,7 @@
                             <option value="paid">Berbayar (Video .mp4 Sebenar via Render)</option>
                         </select>
                     </div>
-                    <button id="generateBtn" onclick="startGeneration()"
+                    <button id="generateBtn" type="button"
                         class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all transform active:scale-[0.98] flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-clapperboard"></i>
                         <span>Jana Video AI Sekarang</span>
@@ -185,6 +185,25 @@
         let isPlaying = false;
         let playbackTimer = null;
         const apiKey = "";
+
+        window.addEventListener('error', function (event) {
+            const box = document.getElementById('messageBox');
+            if (box) {
+                box.className = 'p-4 rounded-xl text-sm flex items-start space-x-3 bg-red-500/10 text-red-400 border border-red-500/20';
+                box.innerHTML = `<i class="fa-solid fa-circle-exclamation mt-0.5"></i><div>Ralat Skrip: ${event.message || 'Gagal memuatkan skrip'}</div>`;
+                box.classList.remove('hidden');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const genBtn = document.getElementById('generateBtn');
+            if (genBtn) {
+                genBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    startGeneration();
+                });
+            }
+        });
 
         function showMessage(text, type = 'info') {
             const box = document.getElementById('messageBox');
@@ -299,20 +318,4 @@
             } catch (error) {
                 document.getElementById('statusBox').classList.add('hidden');
                 showMessage(`Ralat: ${error.message}`, "error");
-            } finally {
-                document.getElementById('generateBtn').disabled = false;
-                document.getElementById('generateBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        }
-
-        function buildFallbackScript(topic, style, count) {
-            const templates = [
-                `Permulaan kisah: ${topic} bermula di kawasan yang tenang.`,
-                `Perkembangan cerita: ${topic} menghadapi cabaran kecil yang menarik.`,
-                `Detik penting: ${topic} menemui penyelesaian yang tidak disangka.`,
-                `Klimaks: ${topic} bertindak berani demi mencapai matlamat.`,
-                `Penutup: ${topic} menamatkan kisah dengan penuh makna.`
-            ];
-            return Array.from({ length: count }, (_, idx) => ({
-                narration: templates[idx % templates.length],
-     
+            } final
