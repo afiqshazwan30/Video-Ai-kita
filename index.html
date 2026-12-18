@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Video Studio - Jana Video Percuma</title>
+    <title>AI Video Studio - Jana Video</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -23,7 +23,7 @@
             animation: kenburns 10s ease-in-out infinite;
         }
         .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(30, 41, 59, 0.72);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -31,6 +31,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+    <!-- Header -->
     <header class="glass-panel sticky top-0 z-50 border-b border-slate-700/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
@@ -41,18 +42,20 @@
                     <h1 class="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
                         AI Video Studio
                     </h1>
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Penjana Storyboard & Video AI</p>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Penjana Storyboard &amp; Video AI</p>
                 </div>
             </div>
             <span class="px-2.5 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center">
-                <span class="w-1.5 h-15 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span> Percuma
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span> Percuma
             </span>
         </div>
     </header>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-5 space-y-6">
-            <div class="glass-panel rounded-2xl p-6 shadow-xl">
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- Left Panel -->
+        <div class="lg:col-span-5 space-y-5">
+            <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
                 <h2 class="text-lg font-semibold mb-4 flex items-center">
                     <i class="fa-solid fa-wand-magic-sparkles text-indigo-400 mr-2"></i> Idea Video Anda
                 </h2>
@@ -61,16 +64,16 @@
                         <label class="block text-sm font-medium text-slate-300 mb-1.5">Topik atau Jalan Cerita</label>
                         <textarea id="promptInput" rows="4"
                             class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 outline-none"
-                            placeholder="Contoh: Seekor kucing oren mengembara ke angkasa lepas..."></textarea>
+                            placeholder="Contoh: Kucing oren berjalan di pantai waktu senja..."></textarea>
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-300 mb-1.5">Gaya Visual</label>
                             <select id="styleSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white">
-                                <option value="Sinematik Realistik, pencahayaan dramatik, 4k">Sinematik Realistik</option>
-                                <option value="Animasi 3D gaya Pixar, warna ceria, comel">Animasi 3D (Pixar)</option>
-                                <option value="Anime Jepun, Studio Ghibli style, indah">Anime / Ghibli</option>
-                                <option value="Cyberpunk futuristik, lampu neon, malam">Cyberpunk Neon</option>
+                                <option value="Sinematik Realistik, 4K">Sinematik Realistik</option>
+                                <option value="Animasi 3D, warna ceria">Animasi 3D</option>
+                                <option value="Anime / Ghibli">Anime / Ghibli</option>
+                                <option value="Cyberpunk Neon">Cyberpunk Neon</option>
                             </select>
                         </div>
                         <div>
@@ -90,13 +93,14 @@
                         </select>
                     </div>
                     <button id="generateBtn" type="button"
-                        class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg flex items-center justify-center space-x-2 cursor-pointer">
+                        class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition active:scale-[0.99] flex items-center justify-center space-x-2 cursor-pointer">
                         <i class="fa-solid fa-clapperboard"></i>
                         <span>Jana Video AI Sekarang</span>
                     </button>
                 </div>
             </div>
 
+            <!-- Status Box -->
             <div id="statusBox" class="hidden glass-panel rounded-2xl p-5 border border-indigo-500/30">
                 <div class="flex items-center space-x-3 mb-2">
                     <div class="animate-spin rounded-full h-5 w-5 border-2 border-indigo-400 border-t-transparent"></div>
@@ -108,9 +112,11 @@
                 </div>
             </div>
 
+            <!-- Message Box -->
             <div id="messageBox" class="hidden p-4 rounded-xl text-sm flex items-start space-x-3"></div>
         </div>
 
+        <!-- Right Panel -->
         <div class="lg:col-span-7 space-y-6">
             <div class="glass-panel rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col">
                 <div class="flex items-center justify-between mb-4">
@@ -124,21 +130,22 @@
                     <div id="playerPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
                         <i class="fa-solid fa-video text-4xl mb-3 text-slate-700"></i>
                         <p class="text-sm font-medium text-slate-400">Tiada video dijana lagi</p>
+                        <p class="text-xs text-slate-600 mt-1">Masukkan idea di sebelah kiri dan tekan Jana Video AI Sekarang.</p>
                     </div>
-                    <img id="playerImage" src="" alt="Adegan" class="hidden absolute inset-0 w-full h-full object-cover animate-kenburns">
+                    <img id="playerImage" src="" alt="Adegan Video" class="hidden absolute inset-0 w-full h-full object-cover animate-kenburns">
                     <video id="playerVideo" src="" controls playsinline class="hidden absolute inset-0 w-full h-full object-cover bg-black"></video>
-                    <div id="subtitleOverlay" class="hidden absolute bottom-6 left-4 right-4 text-center pointer-events-none">
-                        <span id="subtitleText" class="inline-block bg-black/75 text-white text-sm px-4 py-2 rounded-lg"></span>
+                    <div id="subtitleOverlay" class="hidden absolute bottom-4 sm:bottom-6 left-4 right-4 text-center pointer-events-none">
+                        <span id="subtitleText" class="inline-block bg-black/75 text-white text-xs sm:text-sm px-4 py-2 rounded-lg border border-white/10"></span>
                     </div>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between">
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center space-x-2">
-                        <button id="playBtn" type="button" disabled class="px-4 py-2 bg-slate-800 disabled:opacity-50 text-white text-sm rounded-lg">
+                        <button id="playBtn" type="button" disabled class="px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-sm rounded-lg transition">
                             <i id="playIcon" class="fa-solid fa-play mr-1"></i>
                             <span id="playText">Mainkan</span>
                         </button>
-                        <button id="restartBtn" type="button" disabled class="p-2 bg-slate-800 disabled:opacity-50 text-slate-300 rounded-lg">
+                        <button id="restartBtn" type="button" disabled class="p-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg transition" title="Mula Semula">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
                     </div>
@@ -149,8 +156,11 @@
                 </div>
             </div>
 
+            <!-- Storyboard -->
             <div id="storyboardSection" class="hidden space-y-4">
-                <h3 class="text-md font-semibold text-slate-300">Papan Cerita (Storyboard)</h3>
+                <h3 class="text-md font-semibold text-slate-300 flex items-center">
+                    <i class="fa-solid fa-layer-group text-indigo-400 mr-2"></i> Papan Cerita (Storyboard)
+                </h3>
                 <div id="scenesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </div>
         </div>
@@ -163,6 +173,11 @@
         let currentSceneIndex = 0;
         let isPlaying = false;
         let playbackTimer = null;
+
+        // Paparkan ralat skrip di UI jika berlaku
+        window.addEventListener('error', function (e) {
+            showMessage('Ralat skrip: ' + (e.message || 'Tidak diketahui'), 'error');
+        });
 
         function showMessage(text, type) {
             const box = document.getElementById('messageBox');
@@ -185,7 +200,8 @@
             document.getElementById('progressBar').style.width = progress + '%';
         }
 
-        function buildFallbackScript(topic, style, count) {
+        // Jana skrip tempatan yang stabil tanpa bergantung pada kuota luaran
+        function buildScenes(topic, style, count) {
             const templates = [
                 'Pembukaan cerita tentang ' + topic + ' dengan suasana yang memukau.',
                 'Perjalanan semakin menarik apabila cabaran pertama muncul.',
@@ -195,82 +211,73 @@
             ];
             const list = [];
             for (let i = 0; i < count; i++) {
-                const narration = templates[i % templates.length];
                 list.push({
-                    narration: narration,
-                    imagePrompt: topic + ', scene ' + (i + 1) + ', ' + style
+                    narration: templates[i % templates.length],
+                    styleText: style,
+                    imageUrl: createLocalSceneCardDataUrl(templates[i % templates.length], i + 1, style)
                 });
             }
             return list;
         }
 
-        function getFallbackImageUrl(prompt) {
-            const encoded = encodeURIComponent(prompt.slice(0, 220));
-            const seed = Math.floor(Math.random() * 100000);
-            return 'https://image.window.onerror/prompt/' + encoded + '?width=1280&height=720&nologo=true&seed=' + seed;
-        }
-
+        // Jana kad visual Canvas tempatan (bebas rate limit)
         function createLocalSceneCardDataUrl(title, sceneNum, styleText) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1280;
-            canvas.height = 720;
-            const ctx = canvas.getContext('2d');
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1280;
+                canvas.height = 720;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
 
-            const palettes = [
-                ['#1e1b4b', '#4c1d95', '#a855f7'],
-                ['#0f172a', '#0369a1', '#38bdf8'],
-                ['#111827', '#047857', '#34d399'],
-                ['#31102f', '#9d174d', '#fb7185']
-            ];
-            const [c1, c2, accent] = palettes[(sceneNum - 1) % palettes.length];
+                const palettes = [
+                    ['#1e1b4b', '#4c1d95', '#a855f7'],
+                    ['#0f172a', '#0369a1', '#38bdf8'],
+                    ['#111827', '#047857', '#34d399'],
+                    ['#31102f', '#9d174d', '#fb7185']
+                ];
+                const pair = palettes[(sceneNum - 1) % palettes.length];
 
-            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, c1);
-            grad.addColorStop(0.55, c2);
-            grad.addColorStop(1, '#0f172a');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, pair[0]);
+                grad.addColorStop(0.55, pair[1]);
+                grad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Hiasan cahaya lembut
-            ctx.fillStyle = accent + '33';
-            ctx.beginPath();
-            ctx.arc(980, 180, 240, 0, Math.PI * 2);
-            ctx.fill();
+                ctx.fillStyle = pair[2] + '33';
+                ctx.beginPath();
+                ctx.arc(980, 180, 240, 0, Math.PI * 2);
+                ctx.fill();
 
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = 'bold 34px Inter, sans-serif';
-            ctx.fillText('ADEGAN ' + sceneNum, 80, 120);
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 34px Inter, sans-serif';
+                ctx.fillText('ADEGAN ' + sceneNum, 80, 120);
 
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = '24px Inter, sans-serif';
-            ctx.fillText((styleText || '').slice(0, 55), 80, 165);
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '24px Inter, sans-serif';
+                ctx.fillText((styleText || '').slice(0, 55), 80, 165);
 
-            // Balut teks cerita
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 42px Inter, sans-serif';
-            const words = (title || '').split(' ');
-            let line = '';
-            let y = 310;
-            for (let i = 0; i < words.length; i++) {
-                const test = line + words[i] + ' ';
-                if (ctx.measureText(test).width > 1100 && line !== '') {
-                    ctx.fillText(line.trim(), 80, y);
-                    line = words[i] + ' ';
-                    y += 58;
-                } else {
-                    line = test;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 42px Inter, sans-serif';
+                const words = (title || '').split(' ');
+                let line = '';
+                let y = 310;
+                for (let i = 0; i < words.length; i++) {
+                    const test = line + words[i] + ' ';
+                    if (ctx.measureText(test).width > 1100 && line !== '') {
+                        ctx.fillText(line.trim(), 80, y);
+                        line = words[i] + ' ';
+                        y += 58;
+                    } else {
+                        line = test;
+                    }
                 }
+                if (line.trim()) ctx.fillText(line.trim(), 80, y);
+
+                return canvas.toDataURL('image/png');
+            } catch (e) {
+                return '';
             }
-            if (line.trim()) ctx.fillText(line.trim(), 80, y);
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function attachImageFallback(imgEl, title, sceneNum, styleText) {
-            imgEl.onerror = function () {
-                imgEl.onerror = null;
-                imgEl.src = createLocalSceneCardDataUrl(title, sceneNum, styleText);
-            };
         }
 
         function stopVideo() {
@@ -287,14 +294,26 @@
             const scene = scenesData[index];
             if (!scene) return;
             currentSceneIndex = index;
+
             document.getElementById('playerPlaceholder').classList.add('hidden');
             const img = document.getElementById('playerImage');
             img.src = scene.imageUrl;
-            attachImageFallback(img, scene.narration, index + 1, scene.styleText);
             img.classList.remove('hidden');
+            img.classList.remove('animate-kenburns');
+            void img.offsetWidth;
+            img.classList.add('animate-kenburns');
+
             document.getElementById('subtitleOverlay').classList.remove('hidden');
             document.getElementById('subtitleText').textContent = scene.narration;
             document.getElementById('sceneIndicator').textContent = 'Adegan ' + (index + 1) + ' / ' + scenesData.length;
+
+            scenesData.forEach(function (_, idx) {
+                const card = document.getElementById('card-' + idx);
+                if (card) {
+                    card.classList.toggle('ring-2', idx === index);
+                    card.classList.toggle('ring-indigo-500', idx === index);
+                }
+            });
         }
 
         function speakCurrentAndAdvance() {
@@ -308,10 +327,10 @@
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = 'ms-MY';
                 u.onend = function () { if (isPlaying) nextSceneOrStop(); };
-                u.onerror = function () { if (isPlaying) playbackTimer = setTimeout(nextSceneOrStop, 4000); };
+                u.onerror = function () { if (isPlaying) playbackTimer = setTimeout(nextSceneOrStop, 3500); };
                 window.speechSynthesis.speak(u);
             } else {
-                playbackTimer = setTimeout(nextSceneOrStop, 4500);
+                playbackTimer = setTimeout(nextSceneOrStop, 4000);
             }
         }
 
@@ -328,53 +347,35 @@
         function renderStoryboard() {
             const container = document.getElementById('scenesContainer');
             container.innerHTML = scenesData.map(function (scene, idx) {
-                return '<div class="glass-panel rounded-xl overflow-hidden border border-slate-700/50">' +
+                return '<div id="card-' + idx + '" data-idx="' + idx + '" class="scene-card glass-panel rounded-xl overflow-hidden border border-slate-700/50 cursor-pointer transition">' +
                     '<div class="relative aspect-video bg-slate-900">' +
-                    '<img id="thumb-' + idx + '" src="' + scene.imageUrl + '" class="w-full h-full object-cover">' +
+                    '<img src="' + scene.imageUrl + '" alt="Adegan ' + (idx + 1) + '" class="w-full h-full object-cover">' +
                     '<span class="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded">Adegan ' + (idx + 1) + '</span>' +
                     '</div>' +
                     '<div class="p-3"><p class="text-xs text-slate-300">' + scene.narration + '</p></div>' +
                     '</div>';
             }).join('');
-            scenesData.forEach(function (scene, idx) {
-                const thumb = document.getElementById('thumb-' + idx);
-                if (thumb) attachImageFallback(thumb, scene.narration, idx + 1, scene.styleText);
+
+            container.querySelectorAll('.scene-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    const idx = parseInt(card.getAttribute('data-idx'), 10);
+                    displayScene(idx);
+                    if (isPlaying) {
+                        currentSceneIndex = idx;
+                        speakCurrentAndAdvance();
+                    }
+                });
             });
+
             document.getElementById('storyboardSection').classList.remove('hidden');
         }
 
         async function startGeneration() {
-            const prompt = document.getElementById('promptInput').value.trim();
+            const promptEl = document.getElementById('promptInput');
+            const prompt = (promptEl.value || '').trim() || 'Kucing oren mengembara di pantai waktu senja';
             const style = document.getElementById('styleSelect').value;
             const sceneCount = parseInt(document.getElementById('sceneCountSelect').value, 10) || 4;
             const mode = document.getElementById('modeSelect').value;
 
-            if (!prompt) {
-                showMessage('Sila masukkan idea atau topik video anda terlebih dahulu.', 'error');
-                return;
-            }
-
             stopVideo();
-            document.getElementById('messageBox').classList.add('hidden');
-            const btn = document.getElementById('generateBtn');
-            btn.disabled = true;
-            btn.classList.add('opacity-50');
-
-            try {
-                if (mode === 'paid') {
-                    updateStatus('Menjana Video .mp4...', 'Menghubungi pelayan Render...', 50);
-                    const res = await fetch(BACKEND_URL + '/api/generate-video', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ prompt: prompt + '. Gaya: ' + style })
-                    });
-                    const data = await res.json();
-                    if (!res.ok || !data.success) throw new Error(data.error || 'Gagal menjana video.');
-
-                    document.getElementById('playerPlaceholder').classList.add('hidden');
-                    document.getElementById('playerImage').classList.add('hidden');
-                    const video = document.getElementById('playerVideo');
-                    video.src = data.videoUrl;
-                    video.classList.remove('hidden');
-                    video.play();
-                    document.getElementById('stat
+            document.getElementById('messageBox').c
