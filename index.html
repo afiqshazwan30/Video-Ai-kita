@@ -188,6 +188,11 @@
                             class="p-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg transition" title="Mula Semula">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
+                        <a id="downloadVideoBtn" href="#" download="video-ai.mp4" target="_blank"
+                            class="hidden px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-lg transition flex items-center space-x-2 shadow-lg shadow-emerald-600/20">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Muat Turun .mp4</span>
+                        </a>
                     </div>
                     <div class="flex items-center space-x-2">
                         <label class="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer">
@@ -264,6 +269,7 @@
             playerVideo.pause();
             playerVideo.src = '';
             playerVideo.classList.add('hidden');
+            document.getElementById('downloadVideoBtn').classList.add('hidden');
 
             if (mode === 'paid') {
                 try {
@@ -286,6 +292,10 @@
                     playerVideo.src = data.videoUrl;
                     playerVideo.classList.remove('hidden');
                     playerVideo.play();
+
+                    const downloadBtn = document.getElementById('downloadVideoBtn');
+                    downloadBtn.href = data.videoUrl;
+                    downloadBtn.classList.remove('hidden');
 
                     document.getElementById('sceneIndicator').textContent = 'Video .mp4 Sebenar';
                     document.getElementById('statusBox').classList.add('hidden');
@@ -325,16 +335,4 @@
                 document.getElementById('playOverlay').classList.remove('hidden');
                 showMessage("Video AI anda telah siap! Tekan <b>Mainkan</b>.", "success");
             } catch (error) {
-                document.getElementById('statusBox').classList.add('hidden');
-                showMessage(`Ralat: ${error.message}`, "error");
-            } finally {
-                document.getElementById('generateBtn').disabled = false;
-                document.getElementById('generateBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        }
-
-        async function generateScript(topic, style, count) {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const systemInstruction = `Hasilkan tepat ${count} adegan dalam JSON array dengan "narration" (Bahasa Melayu) dan "imagePrompt" (Bahasa Inggeris, gaya: ${style}).`;
-            const payload = {
- 
+                document.getElementById('statusBo
