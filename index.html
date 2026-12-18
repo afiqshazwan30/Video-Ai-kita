@@ -27,10 +27,6 @@
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -48,11 +44,9 @@
                     <p class="text-[10px] text-slate-400 uppercase tracking-widest">Penjana Storyboard & Video AI</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-2">
-                <span class="px-2.5 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center">
-                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span> Percuma
-                </span>
-            </div>
+            <span class="px-2.5 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center">
+                <span class="w-1.5 h-15 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span> Percuma
+            </span>
         </div>
     </header>
 
@@ -66,38 +60,37 @@
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-1.5">Topik atau Jalan Cerita</label>
                         <textarea id="promptInput" rows="4"
-                            class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-                            placeholder="Contoh: Sebuah cerita pendek tentang seekor kucing oren yang mengembara ke angkasa lepas..."></textarea>
+                            class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 outline-none"
+                            placeholder="Contoh: Seekor kucing oren mengembara ke angkasa lepas..."></textarea>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-300 mb-1.5">Gaya Visual</label>
-                            <select id="styleSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <select id="styleSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white">
                                 <option value="Sinematik Realistik, pencahayaan dramatik, 4k">Sinematik Realistik</option>
                                 <option value="Animasi 3D gaya Pixar, warna ceria, comel">Animasi 3D (Pixar)</option>
                                 <option value="Anime Jepun, Studio Ghibli style, indah">Anime / Ghibli</option>
                                 <option value="Cyberpunk futuristik, lampu neon, malam">Cyberpunk Neon</option>
-                                <option value="Lukisan cat air artistik, lembut">Cat Air (Watercolor)</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-slate-300 mb-1.5">Bilangan Adegan</label>
-                            <select id="sceneCountSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                                <option value="3">3 Adegan (Pantas)</option>
-                                <option value="4" selected>4 Adegan (Standard)</option>
-                                <option value="5">5 Adegan (Panjang)</option>
+                            <select id="sceneCountSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white">
+                                <option value="3">3 Adegan</option>
+                                <option value="4" selected>4 Adegan</option>
+                                <option value="5">5 Adegan</option>
                             </select>
                         </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-1.5">Mod Penjanaan Video</label>
-                        <select id="modeSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <select id="modeSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-2.5 text-sm text-white">
                             <option value="free">Percuma (Storyboard Imej + Suara Latar)</option>
                             <option value="paid">Berbayar (Video .mp4 Sebenar via Render)</option>
                         </select>
                     </div>
                     <button id="generateBtn" type="button"
-                        class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all transform active:scale-[0.98] flex items-center justify-center space-x-2">
+                        class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg flex items-center justify-center space-x-2 cursor-pointer">
                         <i class="fa-solid fa-clapperboard"></i>
                         <span>Jana Video AI Sekarang</span>
                     </button>
@@ -107,11 +100,11 @@
             <div id="statusBox" class="hidden glass-panel rounded-2xl p-5 border border-indigo-500/30">
                 <div class="flex items-center space-x-3 mb-2">
                     <div class="animate-spin rounded-full h-5 w-5 border-2 border-indigo-400 border-t-transparent"></div>
-                    <h3 id="statusTitle" class="text-sm font-semibold text-indigo-300">Menjana skrip & storyboard...</h3>
+                    <h3 id="statusTitle" class="text-sm font-semibold text-indigo-300">Menjana...</h3>
                 </div>
-                <p id="statusDesc" class="text-xs text-slate-400">Sila tunggu sebentar, AI sedang bekerja keras untuk anda.</p>
+                <p id="statusDesc" class="text-xs text-slate-400">Sila tunggu sebentar.</p>
                 <div class="w-full bg-slate-800 rounded-full h-1.5 mt-3 overflow-hidden">
-                    <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full transition-all duration-500" style="width: 10%"></div>
+                    <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full transition-all duration-500" style="width: 15%"></div>
                 </div>
             </div>
 
@@ -127,195 +120,243 @@
                     <span id="sceneIndicator" class="text-xs font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg">Sedia</span>
                 </div>
 
-                <div class="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner group">
+                <div class="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
                     <div id="playerPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
                         <i class="fa-solid fa-video text-4xl mb-3 text-slate-700"></i>
                         <p class="text-sm font-medium text-slate-400">Tiada video dijana lagi</p>
-                        <p class="text-xs text-slate-600 mt-1">Masukkan idea di sebelah kiri dan tekan butang jana.</p>
                     </div>
-                    <img id="playerImage" src="" alt="Adegan Video" class="hidden absolute inset-0 w-full h-full object-cover animate-kenburns transition-opacity duration-700">
+                    <img id="playerImage" src="" alt="Adegan" class="hidden absolute inset-0 w-full h-full object-cover animate-kenburns">
                     <video id="playerVideo" src="" controls playsinline class="hidden absolute inset-0 w-full h-full object-cover bg-black"></video>
                     <div id="subtitleOverlay" class="hidden absolute bottom-6 left-4 right-4 text-center pointer-events-none">
-                        <span id="subtitleText" class="inline-block bg-black/70 backdrop-blur-sm text-white text-sm sm:text-base font-medium px-4 py-2 rounded-lg shadow-lg border border-white/10"></span>
-                    </div>
-                    <div id="playOverlay" onclick="togglePlay()" class="hidden absolute inset-0 bg-black/30 flex items-center justify-center cursor-pointer transition-opacity opacity-0 group-hover:opacity-100">
-                        <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 hover:scale-110 transition">
-                            <i id="playOverlayIcon" class="fa-solid fa-play text-white text-2xl ml-1"></i>
-                        </div>
+                        <span id="subtitleText" class="inline-block bg-black/75 text-white text-sm px-4 py-2 rounded-lg"></span>
                     </div>
                 </div>
 
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="mt-4 flex items-center justify-between">
                     <div class="flex items-center space-x-2">
-                        <button id="playBtn" onclick="togglePlay()" disabled
-                            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition flex items-center space-x-2">
-                            <i id="playIcon" class="fa-solid fa-play"></i>
+                        <button id="playBtn" type="button" disabled class="px-4 py-2 bg-slate-800 disabled:opacity-50 text-white text-sm rounded-lg">
+                            <i id="playIcon" class="fa-solid fa-play mr-1"></i>
                             <span id="playText">Mainkan</span>
                         </button>
-                        <button id="restartBtn" onclick="restartVideo()" disabled
-                            class="p-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 rounded-lg transition" title="Mula Semula">
+                        <button id="restartBtn" type="button" disabled class="p-2 bg-slate-800 disabled:opacity-50 text-slate-300 rounded-lg">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <a id="downloadVideoBtn" href="#" download="video-ai.mp4" target="_blank"
-                            class="hidden px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-lg transition flex items-center space-x-2 shadow-lg shadow-emerald-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span>Muat Turun .mp4</span>
-                        </a>
                     </div>
                     <label class="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer">
-                        <input type="checkbox" id="voiceToggle" checked class="rounded bg-slate-800 border-slate-600 text-indigo-500 focus:ring-indigo-500">
+                        <input type="checkbox" id="voiceToggle" checked class="rounded bg-slate-800 border-slate-600">
                         <span>Suara Latar (TTS)</span>
                     </label>
                 </div>
             </div>
 
             <div id="storyboardSection" class="hidden space-y-4">
-                <h3 class="text-md font-semibold text-slate-300 flex items-center">
-                    <i class="fa-solid fa-layer-group text-indigo-400 mr-2"></i> Papan Cerita (Storyboard)
-                </h3>
+                <h3 class="text-md font-semibold text-slate-300">Papan Cerita (Storyboard)</h3>
                 <div id="scenesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </div>
         </div>
     </main>
 
     <script>
+    (function () {
         const BACKEND_URL = 'https://video-ai-kita.onrender.com';
         let scenesData = [];
         let currentSceneIndex = 0;
         let isPlaying = false;
         let playbackTimer = null;
-        const apiKey = "";
 
-        window.addEventListener('error', function (event) {
+        function showMessage(text, type) {
             const box = document.getElementById('messageBox');
-            if (box) {
-                box.className = 'p-4 rounded-xl text-sm flex items-start space-x-3 bg-red-500/10 text-red-400 border border-red-500/20';
-                box.innerHTML = `<i class="fa-solid fa-circle-exclamation mt-0.5"></i><div>Ralat Skrip: ${event.message || 'Gagal memuatkan skrip'}</div>`;
-                box.classList.remove('hidden');
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const genBtn = document.getElementById('generateBtn');
-            if (genBtn) {
-                genBtn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    startGeneration();
-                });
-            }
-        });
-
-        function showMessage(text, type = 'info') {
-            const box = document.getElementById('messageBox');
-            box.classList.remove('hidden', 'bg-red-500/10', 'text-red-400', 'border-red-500/20', 'bg-emerald-500/10', 'text-emerald-400', 'border-emerald-500/20', 'bg-indigo-500/10', 'text-indigo-400', 'border-indigo-500/20');
-            let icon = 'fa-circle-info';
+            box.className = 'p-4 rounded-xl text-sm flex items-start space-x-3 border ';
             if (type === 'error') {
-                box.classList.add('bg-red-500/10', 'text-red-400', 'border', 'border-red-500/20');
-                icon = 'fa-circle-exclamation';
+                box.className += 'bg-red-500/10 text-red-400 border-red-500/20';
             } else if (type === 'success') {
-                box.classList.add('bg-emerald-500/10', 'text-emerald-400', 'border', 'border-emerald-500/20');
-                icon = 'fa-circle-check';
+                box.className += 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
             } else {
-                box.classList.add('bg-indigo-500/10', 'text-indigo-400', 'border', 'border-indigo-500/20');
+                box.className += 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
             }
-            box.innerHTML = `<i class="fa-solid ${icon} mt-0.5"></i><div>${text}</div>`;
+            box.innerHTML = '<i class="fa-solid fa-circle-info mt-0.5"></i><div>' + text + '</div>';
             box.classList.remove('hidden');
         }
 
         function updateStatus(title, desc, progress) {
-            const box = document.getElementById('statusBox');
-            box.classList.remove('hidden');
+            document.getElementById('statusBox').classList.remove('hidden');
             document.getElementById('statusTitle').textContent = title;
             document.getElementById('statusDesc').textContent = desc;
-            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function buildFallbackScript(topic, style, count) {
+            const templates = [
+                'Pembukaan cerita tentang ' + topic + ' dengan suasana yang memukau.',
+                'Perjalanan semakin menarik apabila cabaran pertama muncul.',
+                'Detik kemuncak penuh emosi dan kejutan yang tidak dijangka.',
+                'Penutup yang bermakna dan meninggalkan kesan mendalam.',
+                'Imbasan terakhir yang merangkum keseluruhan kisah.'
+            ];
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const narration = templates[i % templates.length];
+                list.push({
+                    narration: narration,
+                    imagePrompt: topic + ', scene ' + (i + 1) + ', ' + style
+                });
+            }
+            return list;
+        }
+
+        function getFallbackImageUrl(prompt) {
+            const encoded = encodeURIComponent(prompt.slice(0, 220));
+            const seed = Math.floor(Math.random() * 100000);
+            return 'https://image.pollinations.ai/prompt/' + encoded + '?width=1280&height=720&nologo=true&seed=' + seed;
+        }
+
+        function stopVideo() {
+            isPlaying = false;
+            clearTimeout(playbackTimer);
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.getElementById('playIcon').className = 'fa-solid fa-play mr-1';
+            document.getElementById('playText').textContent = 'Mainkan';
+        }
+
+        function displayScene(index) {
+            const scene = scenesData[index];
+            if (!scene) return;
+            currentSceneIndex = index;
+            document.getElementById('playerPlaceholder').classList.add('hidden');
+            const img = document.getElementById('playerImage');
+            img.src = scene.imageUrl;
+            img.classList.remove('hidden');
+            document.getElementById('subtitleOverlay').classList.remove('hidden');
+            document.getElementById('subtitleText').textContent = scene.narration;
+            document.getElementById('sceneIndicator').textContent = 'Adegan ' + (index + 1) + ' / ' + scenesData.length;
+        }
+
+        function speakCurrentAndAdvance() {
+            if (!isPlaying) return;
+            displayScene(currentSceneIndex);
+            const useVoice = document.getElementById('voiceToggle').checked;
+            const text = scenesData[currentSceneIndex].narration;
+
+            if (useVoice && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ms-MY';
+                u.onend = function () { if (isPlaying) nextSceneOrStop(); };
+                u.onerror = function () { if (isPlaying) playbackTimer = setTimeout(nextSceneOrStop, 4000); };
+                window.speechSynthesis.speak(u);
+            } else {
+                playbackTimer = setTimeout(nextSceneOrStop, 4500);
+            }
+        }
+
+        function nextSceneOrStop() {
+            if (currentSceneIndex < scenesData.length - 1) {
+                currentSceneIndex++;
+                speakCurrentAndAdvance();
+            } else {
+                stopVideo();
+                currentSceneIndex = 0;
+            }
+        }
+
+        function renderStoryboard() {
+            const container = document.getElementById('scenesContainer');
+            container.innerHTML = scenesData.map(function (scene, idx) {
+                return '<div class="glass-panel rounded-xl overflow-hidden border border-slate-700/50">' +
+                    '<div class="relative aspect-video bg-slate-900">' +
+                    '<img src="' + scene.imageUrl + '" class="w-full h-full object-cover">' +
+                    '<span class="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded">Adegan ' + (idx + 1) + '</span>' +
+                    '</div>' +
+                    '<div class="p-3"><p class="text-xs text-slate-300">' + scene.narration + '</p></div>' +
+                    '</div>';
+            }).join('');
+            document.getElementById('storyboardSection').classList.remove('hidden');
         }
 
         async function startGeneration() {
             const prompt = document.getElementById('promptInput').value.trim();
             const style = document.getElementById('styleSelect').value;
-            const sceneCount = parseInt(document.getElementById('sceneCountSelect').value, 10);
+            const sceneCount = parseInt(document.getElementById('sceneCountSelect').value, 10) || 4;
             const mode = document.getElementById('modeSelect').value;
 
             if (!prompt) {
-                showMessage("Sila masukkan idea atau topik video anda terlebih dahulu.", "error");
+                showMessage('Sila masukkan idea atau topik video anda terlebih dahulu.', 'error');
                 return;
             }
 
             stopVideo();
             document.getElementById('messageBox').classList.add('hidden');
-            document.getElementById('generateBtn').disabled = true;
-            document.getElementById('generateBtn').classList.add('opacity-50', 'cursor-not-allowed');
-            document.getElementById('scenesContainer').innerHTML = '';
-            document.getElementById('storyboardSection').classList.add('hidden');
-            scenesData = [];
-
-            const playerVideo = document.getElementById('playerVideo');
-            playerVideo.pause();
-            playerVideo.src = '';
-            playerVideo.classList.add('hidden');
-            document.getElementById('downloadVideoBtn').classList.add('hidden');
-
-            if (mode === 'paid') {
-                try {
-                    updateStatus("Menjana Video AI Sebenar (.mp4)...", `Menghantar arahan ke pelayan backend (${BACKEND_URL})...`, 50);
-                    const response = await fetch(`${BACKEND_URL}/api/generate-video`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ prompt: `${prompt}. Gaya visual: ${style}` })
-                    });
-                    const data = await response.json();
-                    if (!response.ok || !data.success) {
-                        throw new Error(data.error || 'Gagal menjana video daripada pelayan backend.');
-                    }
-                    document.getElementById('playerPlaceholder').classList.add('hidden');
-                    document.getElementById('playerImage').classList.add('hidden');
-                    document.getElementById('subtitleOverlay').classList.add('hidden');
-                    document.getElementById('playOverlay').classList.add('hidden');
-
-                    playerVideo.src = data.videoUrl;
-                    playerVideo.classList.remove('hidden');
-                    playerVideo.play();
-
-                    const downloadBtn = document.getElementById('downloadVideoBtn');
-                    downloadBtn.href = data.videoUrl;
-                    downloadBtn.classList.remove('hidden');
-
-                    document.getElementById('sceneIndicator').textContent = 'Video .mp4 Sebenar';
-                    document.getElementById('statusBox').classList.add('hidden');
-                    showMessage("Video AI sebenar (.mp4) berjaya dijana dan sedang dimainkan!", "success");
-                } catch (error) {
-                    document.getElementById('statusBox').classList.add('hidden');
-                    showMessage(`Ralat Mod Berbayar: ${error.message}.`, "error");
-                } finally {
-                    document.getElementById('generateBtn').disabled = false;
-                    document.getElementById('generateBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-                }
-                return;
-            }
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
 
             try {
-                updateStatus("Langkah 1/2: Menulis Skrip AI...", "Merancang adegan, narasi Bahasa Melayu, dan arahan visual...", 20);
-                const scriptScenes = await generateScript(prompt, style, sceneCount);
-                if (!scriptScenes || scriptScenes.length === 0) throw new Error("Gagal menjana skrip adegan.");
-                scenesData = scriptScenes.map(s => ({ ...s, imageUrl: null }));
-                renderStoryboardCards();
-                document.getElementById('storyboardSection').classList.remove('hidden');
+                if (mode === 'paid') {
+                    updateStatus('Menjana Video .mp4...', 'Menghubungi pelayan Render...', 50);
+                    const res = await fetch(BACKEND_URL + '/api/generate-video', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: prompt + '. Gaya: ' + style })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) throw new Error(data.error || 'Gagal menjana video.');
 
-                for (let i = 0; i < scenesData.length; i++) {
-                    const progress = 25 + Math.round(((i + 1) / scenesData.length) * 70);
-                    updateStatus(`Langkah 2/2: Melukis Adegan ${i + 1}/${scenesData.length}...`, "Menjana visual...", progress);
-                    const imageUrl = await generateSceneImage(scenesData[i].imagePrompt);
-                    scenesData[i].imageUrl = imageUrl;
-                    updateCardImage(i, imageUrl);
-                    if (i === 0) displayScene(0);
+                    document.getElementById('playerPlaceholder').classList.add('hidden');
+                    document.getElementById('playerImage').classList.add('hidden');
+                    const video = document.getElementById('playerVideo');
+                    video.src = data.videoUrl;
+                    video.classList.remove('hidden');
+                    video.play();
+                    document.getElementById('statusBox').classList.add('hidden');
+                    showMessage('Video .mp4 berjaya dijana!', 'success');
+                    return;
                 }
 
+                updateStatus('Menjana Storyboard Percuma...', 'Menyediakan adegan & imej...', 35);
+                const script = buildFallbackScript(prompt, style, sceneCount);
+                scenesData = script.map(function (s) {
+                    return { narration: s.narration, imageUrl: getFallbackImageUrl(s.imagePrompt) };
+                });
+
+                renderStoryboard();
+                displayScene(0);
                 document.getElementById('statusBox').classList.add('hidden');
                 document.getElementById('playBtn').disabled = false;
                 document.getElementById('restartBtn').disabled = false;
-                document.getElementById('playOverlay').classList.remove('hidden');
-                showMessage("Video AI anda telah siap! Tekan <b>Mainkan</b>.", "success");
-            } catch (error) {
+                showMessage('Storyboard siap! Tekan <b>Mainkan</b> untuk menonton.', 'success');
+            } catch (err) {
                 document.getElementById('statusBox').classList.add('hidden');
-                showMessage(`Ralat: ${error.message}`, "error");
-            } final
+                showMessage('Ralat: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+
+        document.getElementById('generateBtn').addEventListener('click', startGeneration);
+        document.getElementById('playBtn').addEventListener('click', function () {
+            if (scenesData.length === 0) return;
+            if (isPlaying) {
+                stopVideo();
+            } else {
+                isPlaying = true;
+                document.getElementById('playIcon').className = 'fa-solid fa-pause mr-1';
+                document.getElementById('playText').textContent = 'Jeda';
+                speakCurrentAndAdvance();
+            }
+        });
+        document.getElementById('restartBtn').addEventListener('click', function () {
+            stopVideo();
+            currentSceneIndex = 0;
+            displayScene(0);
+            isPlaying = true;
+            document.getElementById('playIcon').className = 'fa-solid fa-pause mr-1';
+            document.getElementById('playText').textContent = 'Jeda';
+            speakCurrentAndAdvance();
+        });
+    })();
+    </script>
+</body>
+</html>
