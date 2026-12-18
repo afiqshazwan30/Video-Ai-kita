@@ -210,6 +210,69 @@
             return 'https://image.pollinations.ai/prompt/' + encoded + '?width=1280&height=720&nologo=true&seed=' + seed;
         }
 
+        function createLocalSceneCardDataUrl(title, sceneNum, styleText) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1280;
+            canvas.height = 720;
+            const ctx = canvas.getContext('2d');
+
+            const palettes = [
+                ['#1e1b4b', '#4c1d95', '#a855f7'],
+                ['#0f172a', '#0369a1', '#38bdf8'],
+                ['#111827', '#047857', '#34d399'],
+                ['#31102f', '#9d174d', '#fb7185']
+            ];
+            const [c1, c2, accent] = palettes[(sceneNum - 1) % palettes.length];
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, c1);
+            grad.addColorStop(0.55, c2);
+            grad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Hiasan cahaya lembut
+            ctx.fillStyle = accent + '33';
+            ctx.beginPath();
+            ctx.arc(980, 180, 240, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 34px Inter, sans-serif';
+            ctx.fillText('ADEGAN ' + sceneNum, 80, 120);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '24px Inter, sans-serif';
+            ctx.fillText((styleText || '').slice(0, 55), 80, 165);
+
+            // Balut teks cerita
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 42px Inter, sans-serif';
+            const words = (title || '').split(' ');
+            let line = '';
+            let y = 310;
+            for (let i = 0; i < words.length; i++) {
+                const test = line + words[i] + ' ';
+                if (ctx.measureText(test).width > 1100 && line !== '') {
+                    ctx.fillText(line.trim(), 80, y);
+                    line = words[i] + ' ';
+                    y += 58;
+                } else {
+                    line = test;
+                }
+            }
+            if (line.trim()) ctx.fillText(line.trim(), 80, y);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function attachImageFallback(imgEl, title, sceneNum, styleText) {
+            imgEl.onerror = function () {
+                imgEl.onerror = null;
+                imgEl.src = createLocalSceneCardDataUrl(title, sceneNum, styleText);
+            };
+        }
+
         function stopVideo() {
             isPlaying = false;
             clearTimeout(playbackTimer);
@@ -227,6 +290,7 @@
             document.getElementById('playerPlaceholder').classList.add('hidden');
             const img = document.getElementById('playerImage');
             img.src = scene.imageUrl;
+            attachImageFallback(img, scene.narration, index + 1, scene.styleText);
             img.classList.remove('hidden');
             document.getElementById('subtitleOverlay').classList.remove('hidden');
             document.getElementById('subtitleText').textContent = scene.narration;
@@ -266,12 +330,16 @@
             container.innerHTML = scenesData.map(function (scene, idx) {
                 return '<div class="glass-panel rounded-xl overflow-hidden border border-slate-700/50">' +
                     '<div class="relative aspect-video bg-slate-900">' +
-                    '<img src="' + scene.imageUrl + '" class="w-full h-full object-cover">' +
+                    '<img id="thumb-' + idx + '" src="' + scene.imageUrl + '" class="w-full h-full object-cover">' +
                     '<span class="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded">Adegan ' + (idx + 1) + '</span>' +
                     '</div>' +
                     '<div class="p-3"><p class="text-xs text-slate-300">' + scene.narration + '</p></div>' +
                     '</div>';
             }).join('');
+            scenesData.forEach(function (scene, idx) {
+                const thumb = document.getElementById('thumb-' + idx);
+                if (thumb) attachImageFallback(thumb, scene.narration, idx + 1, scene.styleText);
+            });
             document.getElementById('storyboardSection').classList.remove('hidden');
         }
 
@@ -309,54 +377,4 @@
                     video.src = data.videoUrl;
                     video.classList.remove('hidden');
                     video.play();
-                    document.getElementById('statusBox').classList.add('hidden');
-                    showMessage('Video .mp4 berjaya dijana!', 'success');
-                    return;
-                }
-
-                updateStatus('Menjana Storyboard Percuma...', 'Menyediakan adegan & imej...', 35);
-                const script = buildFallbackScript(prompt, style, sceneCount);
-                scenesData = script.map(function (s) {
-                    return { narration: s.narration, imageUrl: getFallbackImageUrl(s.imagePrompt) };
-                });
-
-                renderStoryboard();
-                displayScene(0);
-                document.getElementById('statusBox').classList.add('hidden');
-                document.getElementById('playBtn').disabled = false;
-                document.getElementById('restartBtn').disabled = false;
-                showMessage('Storyboard siap! Tekan <b>Mainkan</b> untuk menonton.', 'success');
-            } catch (err) {
-                document.getElementById('statusBox').classList.add('hidden');
-                showMessage('Ralat: ' + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-50');
-            }
-        }
-
-        document.getElementById('generateBtn').addEventListener('click', startGeneration);
-        document.getElementById('playBtn').addEventListener('click', function () {
-            if (scenesData.length === 0) return;
-            if (isPlaying) {
-                stopVideo();
-            } else {
-                isPlaying = true;
-                document.getElementById('playIcon').className = 'fa-solid fa-pause mr-1';
-                document.getElementById('playText').textContent = 'Jeda';
-                speakCurrentAndAdvance();
-            }
-        });
-        document.getElementById('restartBtn').addEventListener('click', function () {
-            stopVideo();
-            currentSceneIndex = 0;
-            displayScene(0);
-            isPlaying = true;
-            document.getElementById('playIcon').className = 'fa-solid fa-pause mr-1';
-            document.getElementById('playText').textContent = 'Jeda';
-            speakCurrentAndAdvance();
-        });
-    })();
-    </script>
-</body>
-</html>
+                    document.getElementById('stat
